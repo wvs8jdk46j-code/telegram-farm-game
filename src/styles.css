@@ -1,0 +1,27 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body, #root { min-height: 100%; margin: 0; }
+body { background: #061726; font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; overflow-x: hidden; }
+button { font: inherit; }
+.app { min-height: 100vh; background: #061726; display: flex; justify-content: center; }
+.phone { width: min(100vw, 560px); min-height: 100vh; position: relative; overflow-x: hidden; background: #0a7bd4; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 24px 80px rgba(0,0,0,.55); }
+.screenWrap { position: relative; width: 100%; line-height: 0; }
+.screenImage { display: block; width: 100%; height: auto; min-height: 100vh; object-fit: cover; object-position: top center; user-select: none; pointer-events: none; }
+.zone { position: absolute; z-index: 20; border: 0; padding: 0; margin: 0; background: transparent; cursor: pointer; touch-action: manipulation; }
+.zone:active { background: rgba(255,255,255,.14); border-radius: 14px; }
+.hudOverlay { position: absolute; left: 0; top: 0; right: 0; z-index: 10; pointer-events: none; color: #fff; font-weight: 1000; text-shadow: 0 2px 0 rgba(0,0,0,.45); font-size: clamp(15px, 4vw, 22px); line-height: 1; }
+.coinText, .tonText, .energyText { position: absolute; top: 3.7%; height: 4%; display: flex; align-items: center; justify-content: center; background: rgba(5,43,112,.32); border-radius: 10px; padding: 0 4px; }
+.coinText { left: 22%; width: 15%; }
+.tonText { left: 47%; width: 15%; }
+.energyText { left: 73%; width: 17%; }
+.toast { position: fixed; z-index: 200; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(92vw, 500px); padding: 14px 18px; border: 2px solid #a5ff7b; border-radius: 18px; background: rgba(18,100,32,.96); color: #fff; font-size: 17px; font-weight: 900; line-height: 1.2; text-align: center; box-shadow: 0 12px 32px rgba(0,0,0,.38); }
+.modalShade { position: fixed; z-index: 180; inset: 0; display: grid; place-items: center; padding: 18px; background: rgba(2, 12, 22, .58); backdrop-filter: blur(4px); }
+.modal { position: relative; width: min(90vw, 410px); padding: 26px 22px 22px; border-radius: 28px; border: 5px solid #a96b2f; background: linear-gradient(#fff8df, #f2ca78); color: #4a2a12; text-align: center; box-shadow: inset 0 2px 0 rgba(255,255,255,.7), 0 18px 60px rgba(0,0,0,.45); line-height: 1.25; }
+.modal h2 { margin: 4px 0 8px; font-size: 28px; }
+.modal p { margin: 0 0 18px; font-size: 17px; font-weight: 700; }
+.modalIcon { font-size: 72px; filter: drop-shadow(0 5px 3px rgba(0,0,0,.22)); }
+.modalClose { position: absolute; right: -14px; top: -14px; width: 46px; height: 46px; border: 4px solid #fff; border-radius: 50%; background: linear-gradient(#ff6d4a, #c81d16); color: #fff; font-size: 32px; line-height: 1; font-weight: 1000; box-shadow: 0 5px 12px rgba(0,0,0,.3); }
+.modalButton { width: min(260px, 88%); padding: 13px 18px; border: 0; border-radius: 19px; background: linear-gradient(#75ff32, #18a109); color: #fff; font-size: 22px; font-weight: 1000; text-shadow: 0 2px 0 rgba(0,0,0,.35); box-shadow: inset 0 2px 0 rgba(255,255,255,.4), 0 6px 0 #0a6712, 0 12px 20px rgba(0,0,0,.25); }
+@media (max-width: 430px) {
+  .hudOverlay { font-size: clamp(13px, 3.8vw, 18px); }
+  .coinText, .tonText, .energyText { top: 3.5%; }
+}
